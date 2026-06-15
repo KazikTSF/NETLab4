@@ -1,5 +1,7 @@
+using NETLab4;
 using NETLab4.Components;
 using Microsoft.AspNetCore.Authentication.Certificate;
+using Microsoft.Extensions.ML;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +9,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddAuthentication(CertificateAuthenticationDefaults.AuthenticationScheme).AddCertificate();
+
+// Register PredictionEnginePool for ML Model
+var modelPath = Path.Combine(AppContext.BaseDirectory, "MLModel.mlnet");
+builder.Services.AddPredictionEnginePool<MLModel.ModelInput, MLModel.ModelOutput>()
+    .FromFile(modelPath);
 
 var app = builder.Build();
 
